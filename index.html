@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DETROIT JAPOLICE CHRONO // CRONO ROCK SIN LEY</title>
+  <meta name="description" content="Un cronómetro y temporizador cyberpunk con estética retro-futurista de la policía japonesa y rock industrial de Detroit.">
+  <!-- Google Fonts for futuristic, industrial, and digital styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Metal+Mania&family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for clean, high-tech interface indicators -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-japolice">
+  <!-- CRT Screen Glare & Distortion Filter -->
+  <div class="crt-screen">
+    <div class="scanlines"></div>
+    <div class="screen-flicker"></div>
+    <div class="noise-overlay"></div>
+    
+    <div class="console-wrapper">
+      <!-- Top HUD / System Header -->
+      <header class="hud-header">
+        <div class="hud-brand">
+          <span class="brand-sub">DETROIT-JAPOLICE DEPT.</span>
+          <h1 class="brand-main">CHRONO UNIT // SYS_99</h1>
+        </div>
+        
+        <div class="system-status">
+          <div class="status-indicator">
+            <span class="status-pulse"></span>
+            <span class="status-text" id="statusText">PATROL ACTIVE</span>
+          </div>
+          <div class="system-time" id="hudClock">17:06:00</div>
+        </div>
+      </header>
+
+      <!-- Main Layout Grid -->
+      <main class="console-grid">
+        <!-- LEFT PANEL: The Display Monitor -->
+        <section class="display-panel glass-panel">
+          <div class="panel-tag">MONITOR_01</div>
+          
+          <!-- Mode Alert Banner -->
+          <div class="mode-banner" id="modeBanner">
+            <span class="banner-text">JAPOLICE INTRUSION DETECTED</span>
+          </div>
+
+          <!-- Main digital display -->
+          <div class="time-display-container">
+            <!-- Background LED grid effect -->
+            <div class="led-bg">88:88:88<span class="led-ms-bg">.88</span></div>
+            <div class="time-display">
+              <span id="hmsDisplay">00:00:00</span><span class="ms-digits" id="msDisplay">.00</span>
+            </div>
+            
+            <div class="active-mode-label" id="activeModeLabel">STOPWATCH</div>
+          </div>
+
+          <!-- Interactive Visualizer (Canvas) -->
+          <div class="visualizer-container">
+            <canvas id="waveformCanvas"></canvas>
+            <div class="visualizer-overlay-labels">
+              <span>FREQ. GAIN</span>
+              <span>SYNTH_OSC_1</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: Console Controls and Settings -->
+        <section class="controls-panel glass-panel">
+          <div class="panel-tag">CONTROL_DECK</div>
+
+          <!-- Master Theme Selector Switch (Japolice vs Detroit Sin Ley) -->
+          <div class="control-group theme-switch-group">
+            <label class="control-label">COGNITIVE SYSTEM INTERFACE</label>
+            <div class="heavy-switch-wrapper">
+              <span class="switch-side-label japolice-label">JAPOLICE<br><small>ORDER / SECURE</small></span>
+              <button class="heavy-switch" id="systemToggle" role="switch" aria-checked="false" aria-label="Toggle system mode">
+                <span class="switch-handle"></span>
+              </button>
+              <span class="switch-side-label detroit-label">SIN LEY<br><small>DETROIT CHAOS</small></span>
+            </div>
+          </div>
+
+          <!-- Primary Chrono Mode Selector (Stopwatch or Timer) -->
+          <div class="control-group sub-controls">
+            <div class="mode-tabs">
+              <button class="mode-tab active" id="btnModeStopwatch" data-mode="stopwatch">
+                <i data-lucide="timer"></i> CRONÓMETRO
+              </button>
+              <button class="mode-tab" id="btnModeTimer" data-mode="timer">
+                <i data-lucide="hourglass"></i> TEMPORIZADOR
+              </button>
+            </div>
+          </div>
+
+          <!-- Timer configuration knobs/inputs (hidden/disabled when in stopwatch mode) -->
+          <div class="control-group timer-inputs-group hidden" id="timerInputsContainer">
+            <label class="control-label">TARGET DURATION (MM:SS)</label>
+            <div class="knob-and-dial-container">
+              <div class="timer-dial-input">
+                <button class="dial-adjust-btn" data-dir="up" data-target="min">+</button>
+                <div class="dial-display" id="minDial">05</div>
+                <button class="dial-adjust-btn" data-dir="down" data-target="min">-</button>
+                <span class="dial-label">MIN</span>
+              </div>
+              <div class="dial-divider">:</div>
+              <div class="timer-dial-input">
+                <button class="dial-adjust-btn" data-dir="up" data-target="sec">+</button>
+                <div class="dial-display" id="secDial">00</div>
+                <button class="dial-adjust-btn" data-dir="down" data-target="sec">-</button>
+                <span class="dial-label">SEG</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physical Operation Buttons -->
+          <div class="action-buttons-container">
+            <button class="action-btn btn-start-pause" id="btnStartPause">
+              <span class="btn-inner">
+                <span id="startPauseIconWrapper"><i data-lucide="play" class="btn-icon"></i></span>
+                <span id="startPauseText">INICIAR PATRULLA</span>
+              </span>
+            </button>
+            
+            <div class="split-buttons">
+              <button class="action-btn btn-secondary" id="btnLapReset">
+                <span class="btn-inner">
+                  <span id="lapResetIconWrapper"><i data-lucide="flag" class="btn-icon"></i></span>
+                  <span id="lapResetText">MARCAR RIFF</span>
+                </span>
+              </button>
+              <button class="action-btn btn-secondary" id="btnMute">
+                <span class="btn-inner">
+                  <span id="muteIconWrapper"><i data-lucide="volume-2" class="btn-icon"></i></span>
+                  <span id="muteText">AUDIO ON</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Panel: Logs / Lap Times Terminal -->
+      <footer class="bottom-terminal glass-panel">
+        <div class="panel-tag">RIFF_PATROL_LOGS</div>
+        <div class="terminal-body" id="logContainer">
+          <div class="terminal-line system-line">[SYSTEM INITIALIZED] Welcome to Detroit-Japolice Chrono interface.</div>
+          <div class="terminal-line system-line">[SYSTEM STATUS] Standing by. Audio synthesizer operational.</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Audio initialization overlay modal to satisfy browser autoplay policy -->
+  <div class="audio-splash-overlay" id="audioSplash">
+    <div class="splash-content glass-panel">
+      <div class="warning-stripes"></div>
+      <h2 class="splash-title">COGNITIVE AUDIO INTERFACE</h2>
+      <p class="splash-desc">Este sistema requiere sintetizar audio de alta frecuencia (Heavy Synth & Riffs de guitarra modulados) para la experiencia completa "Sin Ley" en Detroit.</p>
+      <button class="splash-btn" id="btnSplashAccept">
+        <span>ACTIVAR SÍNTESIS DE AUDIO</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

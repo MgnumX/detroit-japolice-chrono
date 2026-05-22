@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   DETROIT JAPOLICE CHRONO - DESIGN SYSTEM & THEMES
+   ========================================================================== */
+
+/* Color & Aesthetic Tokens */
+:root {
+  /* Fonts */
+  --font-hud: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-digital: 'Share Tech Mono', monospace;
+  --font-body: 'Outfit', sans-serif;
+  --font-rock: 'Metal Mania', cursive, impact;
+
+  /* Common/Utility colors */
+  --color-black: #06080e;
+  --color-dark-gray: #121620;
+  --color-metal: #232a3b;
+  --color-white: #f0f4fc;
+  
+  /* CRT Monitor Curve */
+  --crt-curvature: perspective(1000px) rotateX(2deg) rotateY(-1deg);
+  
+  /* Transition timings */
+  --transition-speed: 0.35s;
+  --transition-curve: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* JAPOLICE MODE (Order / Tactical Blue-Green Theme) */
+body.mode-japolice {
+  --color-primary: #00f3ff;
+  --color-primary-rgb: 0, 243, 255;
+  --color-secondary: #00ffaa;
+  --color-secondary-rgb: 0, 255, 170;
+  --color-accent: #0077ff;
+  --color-bg-gradient: radial-gradient(circle at center, #101d30 0%, #050a12 100%);
+  --color-panel-bg: rgba(14, 28, 48, 0.45);
+  --color-panel-border: rgba(0, 243, 255, 0.25);
+  --color-panel-glow: rgba(0, 243, 255, 0.15);
+  
+  --system-glow: 0 0 15px rgba(0, 243, 255, 0.6);
+  --text-glow: 0 0 8px rgba(0, 243, 255, 0.8);
+  --grid-color: rgba(0, 243, 255, 0.03);
+}
+
+/* DETROIT MODE (Chaos / Lawless Heavy Rock Red-Yellow Theme) */
+body.mode-detroit {
+  --color-primary: #ff3c00;
+  --color-primary-rgb: 255, 60, 0;
+  --color-secondary: #ffbe00;
+  --color-secondary-rgb: 255, 190, 0;
+  --color-accent: #b00000;
+  --color-bg-gradient: radial-gradient(circle at center, #2e0b04 0%, #0a0301 100%);
+  --color-panel-bg: rgba(46, 15, 10, 0.5);
+  --color-panel-border: rgba(255, 60, 0, 0.35);
+  --color-panel-glow: rgba(255, 60, 0, 0.2);
+  
+  --system-glow: 0 0 20px rgba(255, 60, 0, 0.7);
+  --text-glow: 0 0 10px rgba(255, 60, 0, 0.9);
+  --grid-color: rgba(255, 60, 0, 0.05);
+}
+
+/* Reset and Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg-gradient);
+  color: var(--color-white);
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transition: background var(--transition-speed) var(--transition-curve);
+}
+
+/* Screen Grid Background Pattern */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   CRT EFFECT SIMULATOR
+   ========================================================================== */
+.crt-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transform: var(--crt-curvature);
+  overflow: hidden;
+}
+
+/* Vignette Shadow Frame around the CRT screen */
+.crt-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.75) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Scanlines Animation Overlay */
+.scanlines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* Slow scrolling CRT vertical refresh bar */
+.scanlines::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.05) 10%, transparent 20%);
+  animation: scanline-scroll 8s linear infinite;
+}
+
+/* Subtle CRT flickering */
+.screen-flicker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 16, 16, 0.015);
+  opacity: 0.15;
+  z-index: 9;
+  pointer-events: none;
+  animation: crt-flicker 0.15s infinite;
+}
+
+/* Static Grain Overlay */
+.noise-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  z-index: 7;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CONSOLE INTERFACE WRAPPER
+   ========================================================================== */
+.console-wrapper {
+  width: 94vw;
+  max-width: 1100px;
+  height: 90vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  z-index: 5;
+  position: relative;
+}
+
+/* Screen shaking during "Sin Ley" chaotic modes */
+body.mode-detroit.chaos-shaking .console-wrapper {
+  animation: metal-shake 0.25s infinite;
+}
+
+/* ==========================================================================
+   GLASS PANEL DESIGN SYSTEM
+   ========================================================================== */
+.glass-panel {
+  background: var(--color-panel-bg);
+  border: 1px solid var(--color-panel-border);
+  box-shadow: 
+    inset 0 0 15px rgba(var(--color-primary-rgb), 0.05),
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    0 0 15px var(--color-panel-glow);
+  backdrop-filter: blur(10px);
+  border-radius: 6px;
+  padding: 1.25rem;
+  position: relative;
+  transition: all var(--transition-speed) var(--transition-curve);
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--color-primary);
+  border-left: 2px solid var(--color-primary);
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+}
+
+.panel-tag {
+  position: absolute;
+  top: -9px;
+  left: 15px;
+  background: var(--color-black);
+  padding: 0 8px;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: 2px;
+  border: 1px solid var(--color-panel-border);
+  text-shadow: var(--text-glow);
+}
+
+/* ==========================================================================
+   HUD HEADER COMPONENT
+   ========================================================================== */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 0.75rem;
+  position: relative;
+}
+
+.hud-header::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40px;
+  height: 2px;
+  background: var(--color-secondary);
+}
+
+.hud-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-sub {
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+.brand-main {
+  font-family: var(--font-hud);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--color-primary);
+  text-shadow: var(--text-glow);
+  transition: all var(--transition-speed);
+}
+
+body.mode-detroit .brand-main {
+  font-family: var(--font-rock);
+  letter-spacing: 0px;
+  transform: skewX(-5deg);
+  font-size: 1.7rem;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-family: var(--font-hud);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  background: rgba(var(--color-primary-rgb), 0.1);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+}
+
+.status-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+  animation: neon-pulse 1s infinite alternate;
+}
+
+body.mode-detroit .status-pulse {
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+  animation: strobe-pulse 0.2s infinite;
+}
+
+.status-text {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-white);
+}
+
+.system-time {
+  font-size: 0.9rem;
+  letter-spacing: 1.5px;
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CONSOLE GRID LAYOUT
+   ========================================================================== */
+.console-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0; /* Important for scroll sizing */
+}
+
+/* ==========================================================================
+   LEFT PANEL (MONITOR & TIME DISPLAY)
+   ========================================================================== */
+.display-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mode-banner {
+  background: rgba(var(--color-primary-rgb), 0.1);
+  border: 1px solid var(--color-panel-border);
+  padding: 6px 12px;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+  text-shadow: var(--text-glow);
+}
+
+/* Flashing stripes behind mode banner text in detroit mode */
+body.mode-detroit .mode-banner {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 60, 0, 0.15),
+    rgba(255, 60, 0, 0.15) 10px,
+    rgba(255, 190, 0, 0.15) 10px,
+    rgba(255, 190, 0, 0.15) 20px
+  );
+  border: 1px solid var(--color-primary);
+  animation: hazard-flash 1s steps(2) infinite;
+}
+
+.time-display-container {
+  flex: 2;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--color-panel-border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 2rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.9);
+}
+
+.time-display-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(var(--color-primary-rgb), 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.led-bg {
+  position: absolute;
+  font-family: var(--font-digital);
+  font-size: 4.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.015);
+  pointer-events: none;
+  user-select: none;
+}
+
+.led-ms-bg {
+  font-size: 2.5rem;
+}
+
+.time-display {
+  font-family: var(--font-digital);
+  font-size: 4.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--color-primary);
+  text-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.8);
+  z-index: 2;
+  position: relative;
+  transition: color var(--transition-speed);
+}
+
+.ms-digits {
+  font-size: 2.5rem;
+  color: var(--color-secondary);
+  text-shadow: 0 0 12px rgba(var(--color-secondary-rgb), 0.8);
+}
+
+.active-mode-label {
+  margin-top: 1rem;
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 5px;
+  color: var(--color-white);
+  opacity: 0.6;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.visualizer-container {
+  flex: 1.2;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.visualizer-container canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.visualizer-overlay-labels {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  color: var(--color-primary);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RIGHT PANEL (CONTROLS & SETTINGS)
+   ========================================================================== */
+.controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-label {
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--color-secondary);
+  text-shadow: 0 0 3px rgba(var(--color-secondary-rgb), 0.3);
+}
+
+/* Heavy Industrial Toggle Switch */
+.heavy-switch-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-panel-border);
+  padding: 0.75rem;
+  border-radius: 6px;
+}
+
+.switch-side-label {
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  transition: all var(--transition-speed);
+}
+
+.switch-side-label small {
+  font-size: 0.55rem;
+  opacity: 0.6;
+}
+
+.japolice-label {
+  color: var(--color-primary);
+  text-shadow: var(--text-glow);
+}
+
+body.mode-detroit .japolice-label {
+  color: var(--color-white);
+  opacity: 0.4;
+  text-shadow: none;
+}
+
+.detroit-label {
+  color: var(--color-white);
+  opacity: 0.4;
+  text-align: right;
+}
+
+body.mode-detroit .detroit-label {
+  color: var(--color-primary);
+  text-shadow: var(--text-glow);
+  opacity: 1;
+}
+
+.heavy-switch {
+  width: 70px;
+  height: 34px;
+  background: var(--color-dark-gray);
+  border: 3px solid var(--color-metal);
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+  transition: border-color var(--transition-speed);
+}
+
+body.mode-detroit .heavy-switch {
+  border-color: #3d0d04;
+}
+
+.switch-handle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #a0a5b5 0%, #454b57 100%);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  transition: transform 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+body.mode-japolice .heavy-switch .switch-handle {
+  transform: translateX(0);
+  background: linear-gradient(135deg, #00f3ff 0%, #0077ff 100%);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.8);
+}
+
+body.mode-detroit .heavy-switch .switch-handle {
+  transform: translateX(36px);
+  background: linear-gradient(135deg, #ffbe00 0%, #ff3c00 100%);
+  box-shadow: 0 0 12px rgba(255, 60, 0, 0.9);
+}
+
+/* Control Mode Tabs (Stopwatch / Timer) */
+.mode-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--color-panel-border);
+  border-radius: 4px;
+  overflow: hidden;
+  padding: 3px;
+}
+
+.mode-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  padding: 0.6rem 0.5rem;
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  opacity: 0.6;
+}
+
+.mode-tab i {
+  width: 14px;
+  height: 14px;
+}
+
+.mode-tab.active {
+  background: rgba(var(--color-primary-rgb), 0.15);
+  color: var(--color-primary);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.4);
+  opacity: 1;
+  text-shadow: var(--text-glow);
+}
+
+/* Timer Knobs Adjustment UI */
+.timer-inputs-group {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-panel-border);
+  padding: 1rem;
+  border-radius: 4px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.timer-inputs-group.hidden {
+  display: none;
+}
+
+.knob-and-dial-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.timer-dial-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dial-adjust-btn {
+  width: 32px;
+  height: 28px;
+  background: var(--color-metal);
+  border: 1px solid var(--color-panel-border);
+  color: var(--color-white);
+  font-family: var(--font-hud);
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.dial-adjust-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-black);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
+.dial-adjust-btn:active {
+  transform: translateY(1px);
+}
+
+.dial-display {
+  font-family: var(--font-digital);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  background: #000;
+  padding: 2px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.3);
+  min-width: 65px;
+  text-align: center;
+  text-shadow: 0 0 6px rgba(var(--color-primary-rgb), 0.6);
+}
+
+.dial-divider {
+  font-family: var(--font-digital);
+  font-size: 2rem;
+  color: var(--color-secondary);
+  font-weight: 700;
+  margin-top: -15px;
+}
+
+.dial-label {
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  color: var(--color-white);
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+/* Operation / Action Buttons CSS */
+.action-buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto; /* Push to bottom of control deck */
+}
+
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  outline: none;
+}
+
+.btn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-hud);
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pulsing red hazard border in Detroit Mode buttons */
+body.mode-detroit .btn-inner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px solid var(--color-primary);
+  opacity: 0.4;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.btn-start-pause {
+  height: 52px;
+}
+
+.btn-start-pause .btn-inner {
+  background: var(--color-primary);
+  color: var(--color-black);
+  height: 100%;
+  box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.4);
+}
+
+.btn-start-pause:hover .btn-inner {
+  box-shadow: 0 0 25px rgba(var(--color-primary-rgb), 0.7);
+  transform: translateY(-1px);
+}
+
+.btn-start-pause:active .btn-inner {
+  transform: translateY(1.5px);
+  box-shadow: 0 2px 5px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.split-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn-secondary {
+  height: 44px;
+}
+
+.btn-secondary .btn-inner {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-panel-border);
+  color: var(--color-white);
+  height: 100%;
+}
+
+.btn-secondary:hover .btn-inner {
+  background: rgba(var(--color-primary-rgb), 0.12);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-panel-glow);
+}
+
+.btn-secondary:active .btn-inner {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   BOTTOM LOG PANEL (TERMINAL DISPLAY)
+   ========================================================================== */
+.bottom-terminal {
+  flex: 0 0 160px; /* Fixed height for terminal logs */
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-body {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.15);
+  border-radius: 4px;
+  padding: 0.75rem;
+  font-family: var(--font-digital);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-secondary);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* Custom scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-panel-border) transparent;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: var(--color-panel-border);
+  border-radius: 4px;
+}
+
+.terminal-line {
+  display: flex;
+  gap: 10px;
+}
+
+.terminal-line::before {
+  content: '>';
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+.system-line {
+  color: var(--color-white);
+  opacity: 0.65;
+}
+
+.system-line::before {
+  content: '::';
+  color: var(--color-secondary);
+}
+
+.log-lap-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.log-lap-num {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.log-lap-diff {
+  color: var(--color-white);
+  opacity: 0.55;
+  font-size: 0.65rem;
+}
+
+/* ==========================================================================
+   AUDIO SPLASH SCREEN OVERLAY
+   ========================================================================== */
+.audio-splash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(15px);
+  opacity: 1;
+  transition: opacity 0.5s ease-out;
+}
+
+.audio-splash-overlay.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-content {
+  width: 90%;
+  max-width: 480px;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  background: #0d121c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  border-radius: 8px;
+}
+
+.splash-content::before {
+  border-width: 3px;
+  width: 20px;
+  height: 20px;
+}
+
+.splash-content::after {
+  border-width: 3px;
+  width: 20px;
+  height: 20px;
+}
+
+.warning-stripes {
+  width: 100%;
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffbe00,
+    #ffbe00 10px,
+    #000000 10px,
+    #000000 20px
+  );
+  border: 1px solid #ffbe00;
+  border-radius: 3px;
+}
+
+.splash-title {
+  font-family: var(--font-hud);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #ffbe00;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+.splash-desc {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  color: var(--color-white);
+}
+
+.splash-btn {
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  margin-top: 1rem;
+}
+
+.splash-btn span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #ffbe00;
+  color: #000;
+  font-family: var(--font-hud);
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  box-shadow: 0 4px 15px rgba(255, 190, 0, 0.4);
+  transition: all 0.2s;
+}
+
+.splash-btn:hover span {
+  background: #ffc933;
+  box-shadow: 0 0 25px rgba(255, 190, 0, 0.7);
+  transform: scale(1.02);
+}
+
+.splash-btn:active span {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+/* Scanline Scroll Animation */
+@keyframes scanline-scroll {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* CRT Screen Flicker */
+@keyframes crt-flicker {
+  0% { opacity: 0.15; }
+  50% { opacity: 0.155; }
+  100% { opacity: 0.145; }
+}
+
+/* Glow Pulses */
+@keyframes neon-pulse {
+  from {
+    box-shadow: 0 0 8px var(--color-primary), inset 0 0 4px var(--color-primary);
+    opacity: 0.8;
+  }
+  to {
+    box-shadow: 0 0 16px var(--color-primary), inset 0 0 8px var(--color-primary);
+    opacity: 1;
+  }
+}
+
+@keyframes strobe-pulse {
+  0% { opacity: 0.3; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.5); }
+  100% { opacity: 0.3; filter: brightness(1); }
+}
+
+/* Heavy Shaking for Detroit Riffs */
+@keyframes metal-shake {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  20% { transform: translate(-3px, 0px) rotate(0.5deg); }
+  30% { transform: translate(0px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(0.5deg); }
+  50% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(2px, 1px) rotate(-0.5deg); }
+  80% { transform: translate(-1px, -1px) rotate(0.5deg); }
+  90% { transform: translate(2px, 2px) rotate(0deg); }
+  100% { transform: translate(1px, -2px) rotate(-0.5deg); }
+}
+
+/* Detroit mode banner warning strobe */
+@keyframes hazard-flash {
+  0% {
+    border-color: #ff3c00;
+    box-shadow: 0 0 5px rgba(255, 60, 0, 0.4);
+  }
+  100% {
+    border-color: #ffbe00;
+    box-shadow: 0 0 15px rgba(255, 190, 0, 0.7);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN ADAPTATIONS
+   ========================================================================== */
+@media (max-width: 900px) {
+  .console-wrapper {
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .crt-screen {
+    transform: none; /* Disable 3D tilt on smaller devices for readability */
+    height: auto;
+    min-height: 100vh;
+    align-items: flex-start;
+  }
+  
+  .console-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .display-panel {
+    min-height: 380px;
+  }
+  
+  .time-display {
+    font-size: 3.8rem;
+  }
+  
+  .led-bg {
+    font-size: 3.8rem;
+  }
+  
+  .bottom-terminal {
+    height: 200px;
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-main {
+    font-size: 1.1rem;
+  }
+  
+  body.mode-detroit .brand-main {
+    font-size: 1.25rem;
+  }
+  
+  .time-display {
+    font-size: 2.8rem;
+  }
+  
+  .led-bg {
+    font-size: 2.8rem;
+  }
+  
+  .ms-digits, .led-ms-bg {
+    font-size: 1.8rem;
+  }
+}
