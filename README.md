@@ -1,5 +1,7 @@
 # 🎛️ DETROIT JAPOLICE CHRONO // CRONO ROCK SIN LEY
 
+**Live app:** [mgnumx.github.io/detroit-japolice-chrono](https://mgnumx.github.io/detroit-japolice-chrono/) · **Portfolio lab:** [mgnumx.github.io/lab](https://mgnumx.github.io/lab/)
+
 A high-fidelity, interactive **stopwatch and timer web application** featuring a retro-futuristic cyberpunk theme. It blends the sleek, surveillance-styled controls of a Japanese cyberpunk police force (**Japolice Mode**) with the gritty, high-octane industrial rock aesthetic of Detroit (**Sin Ley Mode**).
 
 This project showcases raw client-side engineering: **high-performance timing engines**, real-time audio synthesis using the **Web Audio API** (creating retro ticks and heavy synth guitar loops on the fly), and interactive animations with a simulated **CRT phosphor screen** shader.
